@@ -1,0 +1,419 @@
+/* ---------- General Styling ---------- */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+
+    background-image: url("./assets/Woodland Chalkboard Hangman Game Scene.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+/* ---------- Hidden Elements ---------- */
+
+.hidden {
+    display: none !important;
+}
+
+
+/* ---------- Home Page ---------- */
+
+.home-page {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* ---------- Play Button ---------- */
+
+.play-button {
+    background: linear-gradient(#e9a04d, #a95019);
+    color: #fff3d6;
+
+    font-size: 40px;
+    font-weight: bold;
+
+    padding: 20px 65px;
+
+    border: 5px solid #713512;
+    border-radius: 100px;
+
+    box-shadow: 0 8px 0 #54260e;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.play-button:hover {
+    transform: scale(1.05);
+}
+
+.play-button:active {
+    transform: translateY(5px);
+    box-shadow: 0 3px 0 #54260e;
+}
+
+
+/* ---------- Game Page ---------- */
+
+.game-page {
+    min-height: 100vh;
+    position: relative;
+    text-align: center;
+    padding-top: 30px;
+}
+
+
+/* ---------- Game Title ---------- */
+
+.game-page h1 {
+    font-size: 45px;
+    color: #fff3d6;
+
+    text-shadow: 3px 3px 5px black;
+
+    margin: 10px 0;
+}
+
+
+/* ---------- Hangman Head ---------- */
+
+#Head {
+    position: absolute;
+
+    top: 28%;
+    left: 23%;
+
+    width: 80px;
+    height: 80px;
+
+    background-color: #D4A373;
+    border: 3px solid #5C3520;
+    border-radius: 50%;
+    display: none;
+  
+}
+
+
+/* ---------- Hangman Body ---------- */
+
+#body {
+    position: absolute;
+
+    top: 38.5%;
+    left: 25.3%;
+
+    width: 10px;
+    height: 110px;
+
+    background-color: #D4A373;
+    border: 1px solid #5C3520;
+    border-radius: 10px;
+
+    display: none;
+}
+
+
+/* ---------- Right Hand ---------- */
+
+#right-hand {
+    position: absolute;
+
+    top: 41%;
+    left: 26.7%;
+
+    width: 5px;
+    height: 50px;
+
+    background-color: #D4A373;
+    border-radius: 10px;
+
+    transform: rotate(-40deg);
+
+    display: none;
+}
+
+
+/* ---------- Left Hand ---------- */
+
+#left-hand {
+    position: absolute;
+
+    top: 41%;
+    left: 24.3%;
+
+    width: 5px;
+    height: 50px;
+
+    background-color: #D4A373;
+    border-radius: 10px;
+
+    transform: rotate(40deg);
+
+    display: none;
+}
+
+
+/* ---------- Right Leg ---------- */
+
+#right-leg {
+    position: absolute;
+
+    top: 52%;
+    left: 26.7%;
+
+    width: 5px;
+    height: 50px;
+
+    background-color: #D4A373;
+    border-radius: 10px;
+
+    transform: rotate(-40deg);
+
+    display: none;
+}
+
+
+/* ---------- Left Leg ---------- */
+
+#left-leg {
+   position: absolute;
+
+    top: 52%;
+    left: 24.3%;
+
+    width: 5px;
+    height: 50px;
+
+    background-color: #D4A373;
+    border-radius: 10px;
+
+    transform: rotate(40deg);
+
+    display: none;
+}
+
+
+/* ---------- Hidden Word ---------- */
+
+#word {
+    position: absolute;
+
+    top: 65%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 55%;
+
+    font-size: 40px;
+    font-weight: bold;
+    letter-spacing: 10px;
+
+    color: white;
+    text-shadow: 2px 2px 4px black;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ---------- Alphabet Keyboard ---------- */
+
+#letters {
+    position: absolute;
+
+    top: 27%;
+    right: 3.5%;
+    
+
+    width: 23%;
+    height: 36%;
+
+    display: grid;
+
+    grid-template-columns: repeat(7, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+
+    column-gap: 5px;
+    row-gap: 5px;
+}
+
+
+/* ---------- Alphabet Buttons ---------- */
+
+#letters button {
+    width: 100%;
+    height: 100%;
+
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+
+    cursor: pointer;
+    padding: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transition: 0.2s ease;
+}
+
+
+/* ---------- Center Last Row V-Z ---------- */
+
+#letters button:nth-child(22) {
+    grid-column: 2;
+}
+
+
+/* ---------- Letter Hover Effect ---------- */
+
+#letters button:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+
+/* ---------- Disabled Letters ---------- */
+
+#letters button:disabled {
+    cursor: not-allowed;
+    background: rgba(50, 20, 5, 0.55);
+}
+
+
+/* ---------- Game Message ---------- */
+
+#message {
+    position: absolute;
+
+    bottom: 13%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 65%;
+
+    font-size: 24px;
+    font-weight: bold;
+
+    color: #fff3d6;
+    text-shadow: 2px 2px 4px black;
+}
+
+
+/* ---------- Wrong Guesses Counter ---------- */
+
+#attempts {
+    position: absolute;
+
+    bottom: 7%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    font-size: 20px;
+    font-weight: bold;
+
+    color: #fff3d6;
+    text-shadow: 2px 2px 4px black;
+}
+
+
+/* ---------- Restart Button ---------- */
+
+#restart-button {
+    position: absolute;
+
+    bottom: 1%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    background: linear-gradient(#e9a04d, #a95019);
+    color: #fff3d6;
+
+    font-size: 22px;
+    font-weight: bold;
+
+    padding: 12px 35px;
+
+    border: 4px solid #713512;
+    border-radius: 30px;
+
+    box-shadow: 0 5px 0 #54260e;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#restart-button:hover {
+    background: linear-gradient(#f5b665, #c56a29);
+}
+
+
+/* ---------- Responsive Design ---------- */
+
+@media (max-width: 768px) {
+
+    .play-button {
+        font-size: 28px;
+        padding: 15px 45px;
+    }
+
+    .game-page h1 {
+        font-size: 30px;
+    }
+
+    #word {
+        top: 65%;
+        width: 90%;
+
+        font-size: 25px;
+        letter-spacing: 5px;
+    }
+
+    #letters {
+        top: 27%;
+        right: 3.5%;
+
+        width: 23%;
+        height: 36%;
+
+        column-gap: 3px;
+        row-gap: 3px;
+    }
+
+    #letters button {
+        font-size: 12px;
+    }
+
+    #message {
+        font-size: 18px;
+        bottom: 15%;
+    }
+
+    #attempts {
+        font-size: 16px;
+        bottom: 10%;
+    }
+
+    #restart-button {
+        font-size: 18px;
+        padding: 10px 25px;
+    }
+}
